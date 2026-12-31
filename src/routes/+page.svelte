@@ -41,7 +41,7 @@
 			serves as a repository of my work, experience, knowledge, and continuing education.
 		</p>
 
-		<p>
+		<p class="italic">
 			The objective is not to claim mastery of all things, but to never regard the boundaries of one
 			discipline as the limits of what is worth learning.
 		</p>
