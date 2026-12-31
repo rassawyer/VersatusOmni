@@ -84,13 +84,13 @@
 {/snippet}
 
 <div class="mx-auto max-w-6xl px-5 py-10">
-	<h1 class="mb-8 text-3xl font-bold">Certifications</h1>
+	<h1 class="mb-8 text-3xl sm:text-4xl">Certifications</h1>
 	<section aria-labelledby="current">
-		<h2 id="current" class="mb-5 text-2xl font-semibold">Current Certifications</h2>
+		<h2 id="current" class="mb-5 text-2xl sm:text-3xl">Current Certifications</h2>
 		{@render gallery(data.certifications)}
 	</section>
 	<section class="mt-12 border-t border-black/25 pt-8" aria-labelledby="historical">
-		<h2 id="historical" class="mb-5 text-2xl font-semibold">Historical Certifications</h2>
+		<h2 id="historical" class="mb-5 text-2xl sm:text-3xl">Historical Certifications</h2>
 		{@render gallery(data.historical)}
 	</section>
 </div>

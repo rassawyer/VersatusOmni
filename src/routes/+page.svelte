@@ -10,7 +10,7 @@
 
 <article class="mx-auto max-w-[70ch] px-5 py-10 sm:py-14">
 	<header class="mb-8 text-center">
-		<h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Versatus Omni</h1>
+		<h1 class="text-4xl sm:text-5xl">Versatus Omni</h1>
 		<p class="mt-3 text-lg" lang="la"><em>Praeditus · Versatus · Omnifex</em></p>
 		<p class="mt-6 text-xl"><strong>Established Principles, Evolving Applications</strong></p>
 	</header>
