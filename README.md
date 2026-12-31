@@ -40,3 +40,13 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
+## Adding certifications
+
+Place public PDFs directly in `static/certs/`. Refresh `/Certs` locally or commit the PDFs and redeploy on Netlify. The gallery sorts cards alphabetically and turns filenames such as `Azure_Fundamentals.pdf` into “Azure Fundamentals”.
+
+The gallery uses the browser’s PDF viewer for previews. For a consistent preview on devices without an embedded viewer, add a matching image such as `Azure_Fundamentals.png`. The card always links to the original PDF.
+
+For **Historical Certifications**, place PDFs and matching previews in `static/certs/historical/`. Move expired credentials there manually. The gallery groups certificates by folder and does not parse expiration dates.
+
+To show dates on a card, add the exact PDF filename to `src/routes/Certs/dates.ts`. Use `YYYY-MM-DD` for `firstIssued` (original award), `issued` (version shown), and `expires`. Omit unknown dates. When renewing a credential, retain its original date and update the version and expiration dates.

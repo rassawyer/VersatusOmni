@@ -3,6 +3,31 @@
   publish = "build"
 
 [[redirects]]
+  from = "/certs/Google%20Education%20Deployment.pdf"
+  to = "/certs/historical/Google%20Education%20Deployment.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/certs/Google%20Education%20Sales.pdf"
+  to = "/certs/historical/Google%20Education%20Sales.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/certs/Google%20Workspace%20Deployment.pdf"
+  to = "/certs/historical/Google%20Workspace%20Deployment.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/certs/Google%20Workspace%20Sales.pdf"
+  to = "/certs/historical/Google%20Workspace%20Sales.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/certs/pfSense%20Fundamentals.pdf"
+  to = "/certs/historical/pfSense%20Fundamentals.pdf"
+  status = 302
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

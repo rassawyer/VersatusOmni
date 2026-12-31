@@ -1,27 +1,35 @@
+import { dates } from './dates';
 import { readdir } from 'node:fs/promises';
 import type { PageServerLoad } from './$types';
 
 // Netlify serves the generated gallery without needing runtime filesystem access.
 export const prerender = true;
 
-export const load: PageServerLoad = async () => {
-	const entries = await readdir('static/certs', { withFileTypes: true }).catch((error) => {
+async function readCertificates(directory: string) {
+	const entries = await readdir('static' + directory, { withFileTypes: true }).catch((error) => {
 		if (error.code === 'ENOENT') return [];
 		throw error;
 	});
 	const files = new Set(entries.filter((entry) => entry.isFile()).map((entry) => entry.name));
-	const certifications = [...files]
+	return [...files]
 		.filter((name) => !name.startsWith('.') && /\.pdf$/i.test(name))
 		.map((name) => {
 			const stem = name.slice(0, -4);
 			const thumbnail = stem + '.png';
 			return {
-				title: stem.replace(/[-_]+/g, ' ').trim() || stem,
-				pdf: '/certs/' + encodeURIComponent(name),
-				thumbnail: files.has(thumbnail) ? '/certs/' + encodeURIComponent(thumbnail) : null
+				...dates[name],
+				title: dates[name]?.title || stem.replace(/[-_]+/g, ' ').trim() || stem,
+				pdf: directory + '/' + encodeURIComponent(name),
+				thumbnail: files.has(thumbnail) ? directory + '/' + encodeURIComponent(thumbnail) : null
 			};
 		})
 		.sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }));
+}
 
-	return { certifications };
+export const load: PageServerLoad = async () => {
+	const [certifications, historical] = await Promise.all([
+		readCertificates('/certs'),
+		readCertificates('/certs/historical')
+	]);
+	return { certifications, historical };
 };
