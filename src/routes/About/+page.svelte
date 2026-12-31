@@ -6,7 +6,7 @@
 	<title>About Me | Versatus Omni</title>
 </svelte:head>
 
-<Header />
+<Header showPortrait />
 
 <article class="mx-auto max-w-[70ch] px-5 py-10 sm:py-14">
 	<h1 class="mb-8 text-center text-4xl sm:text-5xl">About Me</h1>
