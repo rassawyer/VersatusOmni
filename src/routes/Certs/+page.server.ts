@@ -16,11 +16,7 @@ export const load: PageServerLoad = async () => {
 			const stem = name.slice(0, -4);
 			const thumbnail = stem + '.png';
 			return {
-				title:
-					stem
-						.replace(/[-_]+/g, ' ')
-						.replace(/([a-z])([A-Z])/g, '$1 $2')
-						.trim() || stem,
+				title: stem.replace(/[-_]+/g, ' ').trim() || stem,
 				pdf: '/certs/' + encodeURIComponent(name),
 				thumbnail: files.has(thumbnail) ? '/certs/' + encodeURIComponent(thumbnail) : null
 			};
